@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Rodriguescell - Assistência Técnica de Celular</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #0c1445 0%, #1a2a6c 50%, #0f2b5c 100%); background-attachment: fixed; color: #ffffff; scroll-behavior: smooth; }
+        .whatsapp-float { position: fixed; bottom: 30px; right: 25px; background-color: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; z-index: 1000; text-decoration: none; }
+        header { background: rgba(10,25,47,0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 999; padding: 1rem 5%; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 1.6rem; font-weight: 700; color: white; cursor: pointer; }
+        .logo i { color: #4d9eff; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: #fff; transition: 0.2s; }
+        .nav-links a:hover { color: #4d9eff; }
+        .hamburger { display: none; font-size: 1.8rem; cursor: pointer; }
+        .hero { min-height: 85vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem; background: linear-gradient(135deg, #0a1628, #0f2b5c, #1a3a6e); }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; margin-bottom: 2rem; }
+        .cta-button { background: linear-gradient(45deg, #4d9eff, #6b47c9); padding: 14px 38px; border-radius: 50px; text-decoration: none; color: white; font-weight: 600; display: inline-block; }
+        section { padding: 5rem 5%; max-width: 1400px; margin: 0 auto; }
+        h2 { text-align: center; margin-bottom: 2.5rem; }
+        h2:after { content: ''; display: block; width: 80px; height: 4px; background: #4d9eff; margin: 12px auto 0; border-radius: 5px; }
+        .services-grid, .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+        .service-card, .product-card { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 28px; padding: 2rem; text-align: center; transition: 0.3s; border: 1px solid rgba(77,158,255,0.3); }
+        .service-card:hover, .product-card:hover { transform: translateY(-8px); border-color: #4d9eff; }
+        .service-img { width: 100%; height: 180px; object-fit: cover; border-radius: 20px; margin: 0 auto 1rem; display: block; border: 2px solid #4d9eff; background: #1a3a6e; }
+        .service-card i { font-size: 3rem; color: #4d9eff; margin-bottom: 1rem; display: block; }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 0.8rem; }
+        .service-card p { font-size: 0.9rem; opacity: 0.9; }
+        .product-img { width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 20px; margin-bottom: 1rem; background: #1a3a6e; }
+        .product-img img { width: 100%; height: 100%; object-fit: contain; }
+        .product-card h3 { font-size: 1.2rem; margin: 0.5rem 0; }
+        .product-price { font-size: 1.5rem; font-weight: 700; color: #4d9eff; margin: 0.5rem 0; }
+        .product-price span { font-size: 0.9rem; text-decoration: line-through; color: #a0c4ff; }
+        .product-btn { background: #25D366; color: white; border: none; padding: 10px 20px; border-radius: 40px; cursor: pointer; font-weight: 600; margin-top: 0.5rem; }
+        .warranty { background: rgba(77,158,255,0.15); border-radius: 60px; padding: 2.5rem; text-align: center; margin: 2rem auto; }
+        
+        /* SEÇÃO DE CONTATO REFORMULADA */
+        .contact-wrapper { background: rgba(255,255,255,0.08); border-radius: 48px; overflow: hidden; backdrop-filter: blur(10px); border: 1px solid rgba(77,158,255,0.2); margin-top: 1rem; }
+        .contact-header { text-align: center; padding: 2rem 2rem 0 2rem; }
+        .contact-header h3 { color: #4d9eff; font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .contact-header p { opacity: 0.8; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+        .contact-form-side { padding: 2rem; background: rgba(0,0,0,0.2); }
+        .form-group-modern { margin-bottom: 1.2rem; }
+        .form-group-modern label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: #4d9eff; font-size: 0.9rem; }
+        .form-group-modern input, .form-group-modern textarea { width: 100%; padding: 14px 18px; border-radius: 30px; border: 1px solid rgba(77,158,255,0.4); background: rgba(255,255,255,0.1); color: white; font-family: 'Poppins', sans-serif; transition: 0.2s; }
+        .form-group-modern input:focus, .form-group-modern textarea:focus { outline: none; border-color: #4d9eff; background: rgba(255,255,255,0.2); }
+        .form-group-modern input::placeholder, .form-group-modern textarea::placeholder { color: rgba(255,255,255,0.5); }
+        .submit-btn-modern { background: linear-gradient(45deg, #4d9eff, #6b47c9); color: white; border: none; padding: 14px 30px; border-radius: 40px; font-weight: 600; cursor: pointer; width: 100%; font-size: 1rem; transition: 0.3s; }
+        .submit-btn-modern:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(77,158,255,0.4); }
+        .info-side { padding: 2rem; }
+        .info-card { background: rgba(255,255,255,0.08); border-radius: 24px; padding: 1.2rem; margin-bottom: 1rem; transition: 0.2s; cursor: pointer; border-left: 4px solid #4d9eff; display: flex; align-items: center; gap: 15px; }
+        .info-card:hover { background: rgba(255,255,255,0.15); transform: translateX(5px); }
+        .info-card i { width: 40px; height: 40px; background: rgba(77,158,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #4d9eff; font-size: 1.2rem; }
+        .info-card .info-text { flex: 1; }
+        .info-card .info-text strong { display: block; font-size: 0.8rem; opacity: 0.7; }
+        .info-card .info-text span { font-size: 0.95rem; }
+        .social-icons { display: flex; gap: 1rem; margin-top: 1.5rem; justify-content: center; }
+        .social-icon { width: 45px; height: 45px; background: rgba(77,158,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; transition: 0.2s; cursor: pointer; }
+        .social-icon:hover { background: #4d9eff; transform: scale(1.1); }
+        
+        .map-container { background: rgba(255,255,255,0.08); border-radius: 48px; padding: 2rem; margin-top: 2rem; backdrop-filter: blur(10px); }
+        .map-wrapper iframe { width: 100%; height: 350px; border-radius: 28px; }
+        .map-button { display: inline-block; background: rgba(77,158,255,0.2); color: #4d9eff; padding: 10px 25px; border-radius: 40px; text-decoration: none; margin-top: 1rem; transition: 0.2s; }
+        .map-button:hover { background: #4d9eff; color: white; }
+        
+        footer { background: rgba(10,25,47,0.95); text-align: center; padding: 2rem; margin-top: 3rem; }
+        .footer-social { margin: 1rem 0; display: flex; gap: 1.2rem; justify-content: center; }
+        .social-link { color: white; background: rgba(77,158,255,0.3); width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 1.4rem; text-decoration: none; }
+        @media (max-width: 920px) { 
+            .contact-grid { grid-template-columns: 1fr; } 
+            .hero h1 { font-size: 2rem; } 
+            .navbar .nav-links { position: fixed; top: 70px; left: -100%; background: #0a192f; flex-direction: column; width: 80%; padding: 2rem; transition: 0.3s; } 
+            .nav-links.active { left: 0; } 
+            .hamburger { display: block; } 
+            .map-wrapper iframe { height: 250px; }
+            .service-img { height: 150px; }
+        }
+        
+        /* Admin Panel */
+        .admin-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,25,47,0.98); z-index: 2000; overflow-y: auto; padding: 20px; }
+        .admin-overlay.active { display: block; }
+        .admin-container { max-width: 1200px; margin: 0 auto; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px; }
+        .close-admin { background: #dc3545; color: white; border: none; padding: 10px 25px; border-radius: 30px; cursor: pointer; }
+        .admin-card { background: rgba(255,255,255,0.1); border-radius: 28px; padding: 25px; margin-bottom: 25px; }
+        .admin-card h3 { color: #4d9eff; margin-bottom: 20px; }
+        .admin-card input, .admin-card textarea { width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 15px; border: 1px solid #4d9eff; background: rgba(0,0,0,0.5); color: white; }
+        .admin-card button { background: #4d9eff; color: white; border: none; padding: 12px 25px; border-radius: 30px; cursor: pointer; margin-right: 10px; margin-top: 10px; }
+        .admin-card button.danger { background: #dc3545; }
+        .admin-card button.success { background: #28a745; }
+        .servico-item, .produto-item { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 15px; margin-bottom: 15px; }
+        .upload-photo-btn { background: #ff9800; color: white; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-size: 12px; margin: 5px; }
+        .photo-preview { width: 80px; height: 80px; border-radius: 10px; object-fit: cover; border: 2px solid #4d9eff; background: #333; }
+        .login-area { text-align: center; max-width: 400px; margin: 100px auto; background: rgba(255,255,255,0.1); padding: 40px; border-radius: 30px; }
+        .login-area input { width: 100%; padding: 15px; margin: 10px 0; border-radius: 30px; border: 1px solid #4d9eff; background: rgba(0,0,0,0.5); color: white; }
+        .toast-msg { position: fixed; bottom: 100px; right: 20px; background: #28a745; padding: 12px 24px; border-radius: 30px; display: none; z-index: 2002; }
+        .flex-row { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; margin-bottom: 15px; }
+        #form-status { margin-top: 1rem; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <a href="https://wa.me/5521965444632" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo"><i class="fas fa-mobile-alt"></i><span id="site-name">Rodriguescell</span></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#services">Serviços</a></li>
+                <li><a href="#products">Produtos</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero"><div><h1 id="hero-title">Assistência Técnica de Celular</h1><p id="hero-subtitle">Reparos rápidos, confiáveis e com garantia. Seu celular em boas mãos!</p><a href="#contact" class="cta-button">Solicitar Orçamento</a></div></section>
+
+    <section id="services"><h2>Nossos Serviços</h2><div class="services-grid" id="servicesGrid"></div></section>
+
+    <section id="products"><h2>Aparelhos Disponíveis</h2><div class="products-grid" id="productsGrid"></div></section>
+
+    <section class="warranty"><div><i class="fas fa-shield-alt"></i><h3>Garantia de 90 Dias</h3><p>Oferecemos garantia em todos os serviços realizados.</p></div></section>
+
+    <!-- SEÇÃO DE CONTATO -->
+    <section id="contact">
+        <h2>Entre em Contato</h2>
+        <div class="contact-wrapper">
+            <div class="contact-header">
+                <h3><i class="fas fa-headset"></i> Fale Conosco</h3>
+                <p>Estamos prontos para atender você!</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-form-side">
+                    <form id="contactForm">
+                        <div class="form-group-modern">
+                            <label><i class="fas fa-user"></i> Seu nome</label>
+                            <input type="text" id="name" placeholder="Digite seu nome completo" required>
+                        </div>
+                        <div class="form-group-modern">
+                            <label><i class="fas fa-phone"></i> Seu telefone</label>
+                            <input type="tel" id="phone" placeholder="(21) 90000-0000" required>
+                        </div>
+                        <div class="form-group-modern">
+                            <label><i class="fas fa-mobile-alt"></i> Modelo do aparelho</label>
+                            <input type="text" id="device" placeholder="Ex: iPhone 12, Galaxy S21" required>
+                        </div>
+                        <div class="form-group-modern">
+                            <label><i class="fas fa-tools"></i> Descreva o problema</label>
+                            <textarea id="problem" rows="3" placeholder="Conte-nos o que aconteceu com seu aparelho..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn-modern"><i class="fab fa-whatsapp"></i> Enviar Mensagem</button>
+                        <div id="form-status"></div>
+                    </form>
+                </div>
+                <div class="info-side">
+                    <div class="info-card" onclick="window.open('https://maps.app.goo.gl/1PQAX4GidUPnkRPM6','_blank')">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="info-text"><strong>LOCALIZAÇÃO</strong><span id="contact-address">Campo Grande, Rio de Janeiro</span></div>
+                    </div>
+                    <div class="info-card" onclick="window.location.href='tel:+5521965444632'">
+                        <i class="fas fa-phone-alt"></i>
+                        <div class="info-text"><strong>TELEFONE</strong><span id="contact-phone">(21) 96544-4632</span></div>
+                    </div>
+                    <div class="info-card" onclick="window.open('https://wa.me/5521965444632','_blank')">
+                        <i class="fab fa-whatsapp"></i>
+                        <div class="info-text"><strong>WHATSAPP</strong><span id="contact-whatsapp">(21) 96544-4632</span></div>
+                    </div>
+                    <div class="info-card" onclick="window.open('https://www.instagram.com/rodriguescell02','_blank')">
+                        <i class="fab fa-instagram"></i>
+                        <div class="info-text"><strong>INSTAGRAM</strong><span>@<span id="contact-instagram">rodriguescell02</span></span></div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="info-text"><strong>HORÁRIO</strong><span>Seg-Sex: 7:30 às 19:30<br>Sáb/Dom: 9:30 às 15:30 Feriados: horáios indefinidos </span></div>
+                    </div>
+                    <div class="social-icons">
+                        <div class="social-icon" onclick="window.open('https://wa.me/5521965444632','_blank')"><i class="fab fa-whatsapp"></i></div>
+                        <div class="social-icon" onclick="window.open('https://www.instagram.com/rodriguescell02','_blank')"><i class="fab fa-instagram"></i></div>
+                        <div class="social-icon" onclick="window.open('https://maps.app.goo.gl/1PQAX4GidUPnkRPM6','_blank')"><i class="fas fa-map-marked-alt"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <div class="map-wrapper"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3675.123456789123!2d-43.60044745!3d-22.8859176!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9bda1c39b2f1d5%3A0x4f5b4e8c2b7f5a1!2sCampo%20Grande%2C%20Rio%20de%20Janeiro%20-%20RJ!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe></div>
+            <div style="text-align: center; margin-top: 1rem;">
+                <a href="https://maps.app.goo.gl/1PQAX4GidUPnkRPM6" target="_blank" class="map-button"><i class="fas fa-directions"></i> Abrir rota no Google Maps</a>
+            </div>
+        </div>
+    </section>
+
+    <footer><div><i class="fas fa-mobile-alt"></i> <span id="footer-name">Rodriguescell</span></div><div class="footer-social"><a href="https://wa.me/5521965444632" class="social-link"><i class="fab fa-whatsapp"></i></a><a href="https://www.instagram.com/rodriguescell02" class="social-link"><i class="fab fa-instagram"></i></a></div><p>© 2024 Rodriguescell - Assistência Técnica</p></footer>
+
+    <div id="adminOverlay" class="admin-overlay"><div class="admin-container"><div class="admin-header"><h2>Painel Administrativo</h2><button class="close-admin" onclick="closeAdmin()">Fechar</button></div><div id="adminContent"></div></div></div>
+    <div id="toastMsg" class="toast-msg">✅ Salvo com sucesso!</div>
+
+    <script>
+        // Dados padrão
+        let siteData = {
+            name: "Rodriguescell",
+            heroTitle: "Assistência Técnica de Celular",
+            heroSubtitle: "Reparos rápidos, confiáveis e com garantia. Seu celular em boas mãos!",
+            contact: { phone: "(21) 96544-4632", whatsapp: "5521965444632", instagram: "rodriguescell02", address: "Campo Grande, Rio de Janeiro" },
+            servicos: [
+                { img: "", icon: "fas fa-microchip", title: "Troca de Tela", desc: "Substituição de tela quebrada" },
+                { img: "", icon: "fas fa-battery-full", title: "Troca de Bateria", desc: "Baterias originais com garantia" },
+                { img: "", icon: "fas fa-water", title: "Recuperação de Água", desc: "Limpeza e recuperação" },
+                { img: "", icon: "fas fa-wrench", title: "Reparo em Geral", desc: "Conserto de speakers, câmeras" },
+                { img: "", icon: "fas fa-unlock", title: "Desbloqueio", desc: "Desbloqueio de iCloud" },
+                { img: "", icon: "fas fa-download", title: "Atualizações", desc: "Atualização de software" },
+                { img: "", icon: "fas fa-charging-station", title: "Troca de Conector", desc: "Substituição de conector" },
+                { img: "", icon: "fas fa-volume-up", title: "Auto-falante", desc: "Reparo de speaker" },
+                { img: "", icon: "fas fa-camera", title: "Troca de Câmera", desc: "Câmera frontal/traseira" },
+                { img: "", icon: "fas fa-fingerprint", title: "Troca de Touch", desc: "Sensor de digital" },
+                { img: "", icon: "fas fa-sim-card", title: "Bandeja SIM", desc: "Troca de bandeja" },
+                { img: "", icon: "fas fa-heartbeat", title: "Diagnóstico", desc: "Análise completa" }
+            ],
+            produtos: [
+                { img: "https://images.unsplash.com/photo-1592890288564-76628ab30c6b?w=300", name: "iPhone 11", price: "R$ 1.799", originalPrice: "R$ 2.500" },
+                { img: "https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=300", name: "iPhone 12", price: "R$ 2.299", originalPrice: "R$ 3.200" },
+                { img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300", name: "iPhone 13", price: "R$ 2.899", originalPrice: "R$ 4.000" }
+            ]
+        };
+
+        function loadData() { let saved = localStorage.getItem("rodriguescell_site"); if(saved) { siteData = JSON.parse(saved); } renderSite(); }
+        function saveData() { localStorage.setItem("rodriguescell_site", JSON.stringify(siteData)); renderSite(); showToast(); }
+        function showToast() { let t = document.getElementById('toastMsg'); t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2000); }
+
+        function renderSite() {
+            document.getElementById('site-name').innerText = siteData.name;
+            document.getElementById('footer-name').innerText = siteData.name;
+            document.getElementById('hero-title').innerText = siteData.heroTitle;
+            document.getElementById('hero-subtitle').innerText = siteData.heroSubtitle;
+            document.getElementById('contact-address').innerText = siteData.contact.address;
+            document.getElementById('contact-phone').innerText = siteData.contact.phone;
+            document.getElementById('contact-whatsapp').innerText = siteData.contact.phone;
+            document.getElementById('contact-instagram').innerText = siteData.contact.instagram;
+            
+            let servicesHtml = ''; 
+            for(let s of siteData.servicos) { 
+                if(s.img && s.img !== "") {
+                    servicesHtml += `<div class="service-card"><img src="${s.img}" class="service-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"><i class="${s.icon}" style="display:none"></i><h3>${s.title}</h3><p>${s.desc}</p></div>`;
+                } else {
+                    servicesHtml += `<div class="service-card"><i class="${s.icon}"></i><h3>${s.title}</h3><p>${s.desc}</p></div>`;
+                }
+            }
+            document.getElementById('servicesGrid').innerHTML = servicesHtml;
+            
+            let productsHtml = ''; 
+            for(let p of siteData.produtos) { 
+                productsHtml += `<div class="product-card"><div class="product-img"><img src="${p.img}" onerror="this.parentElement.innerHTML='<i class=\\'fas fa-mobile-alt\\' style=\\'font-size:4rem\\'></i>'"></div><h3>${p.name}</h3><div class="product-price">${p.price} <span>${p.originalPrice}</span></div><button class="product-btn" onclick="comprarProduto('${p.name}', '${p.price}')"><i class="fab fa-whatsapp"></i> Comprar</button></div>`;
+            }
+            document.getElementById('productsGrid').innerHTML = productsHtml;
+        }
+
+        function comprarProduto(nome, preco) { window.open(`https://wa.me/${siteData.contact.whatsapp}?text=Olá! Tenho interesse no aparelho ${nome} no valor de ${preco}.`, '_blank'); }
+
+        function uploadServicoPhoto(index) {
+            let input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function(e) {
+                let file = e.target.files[0];
+                if(file) {
+                    let reader = new FileReader();
+                    reader.onload = function(ev) {
+                        siteData.servicos[index].img = ev.target.result;
+                        saveData();
+                        showAdminPanel();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+
+        function uploadProductPhoto(index) {
+            let input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function(e) {
+                let file = e.target.files[0];
+                if(file) {
+                    let reader = new FileReader();
+                    reader.onload = function(ev) {
+                        siteData.produtos[index].img = ev.target.result;
+                        saveData();
+                        showAdminPanel();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+
+        function removeServicoPhoto(index) { siteData.servicos[index].img = ""; saveData(); showAdminPanel(); }
+
+        function showAdminLogin() {
+            document.getElementById('adminContent').innerHTML = `<div class="login-area"><h3>Login Admin</h3><input type="password" id="adminPass" placeholder="Digite a senha"><button onclick="checkAdminLogin()">Entrar</button></div>`;
+            document.getElementById('adminOverlay').classList.add('active');
+        }
+
+        function checkAdminLogin() {
+            let pass = document.getElementById('adminPass').value;
+            if(pass === '20269341') { 
+                showAdminPanel(); 
+            } else { 
+                alert('Senha incorreta!'); 
+            }
+        }
+
+        function showAdminPanel() {
+            let servicosList = ''; 
+            for(let i=0;i<siteData.servicos.length;i++) { 
+                let s = siteData.servicos[i]; 
+                servicosList += `<div class="servico-item">
+                    <div class="flex-row">
+                        ${s.img && s.img !== "" ? `<img src="${s.img}" class="photo-preview" onerror="this.src='https://via.placeholder.com/80'">` : `<div class="photo-preview" style="display:flex;align-items:center;justify-content:center;"><i class="fas fa-image"></i></div>`}
+                        <div>
+                            <button class="upload-photo-btn" onclick="uploadServicoPhoto(${i})"><i class="fas fa-camera"></i> Escolher foto</button>
+                            <button class="upload-photo-btn" style="background:#666;" onclick="removeServicoPhoto(${i})"><i class="fas fa-trash"></i> Remover</button>
+                        </div>
+                    </div>
+                    <input type="text" id="serv-icon-${i}" value="${s.icon}" placeholder="Ícone">
+                    <input type="text" id="serv-title-${i}" value="${s.title}" placeholder="Título">
+                    <input type="text" id="serv-desc-${i}" value="${s.desc}" placeholder="Descrição">
+                    <button class="danger" onclick="removeServico(${i})">Remover Serviço</button>
+                </div>`; 
+            }
+            
+            let produtosList = ''; 
+            for(let i=0;i<siteData.produtos.length;i++) { 
+                let p = siteData.produtos[i]; 
+                produtosList += `<div class="produto-item">
+                    <div class="flex-row">
+                        <img src="${p.img}" class="photo-preview" onerror="this.src='https://via.placeholder.com/80'">
+                        <button class="upload-photo-btn" onclick="uploadProductPhoto(${i})"><i class="fas fa-camera"></i> Escolher foto</button>
+                    </div>
+                    <input type="text" id="prod-name-${i}" value="${p.name}" placeholder="Nome">
+                    <input type="text" id="prod-price-${i}" value="${p.price}" placeholder="Preço">
+                    <input type="text" id="prod-old-${i}" value="${p.originalPrice}" placeholder="Original">
+                    <button class="danger" onclick="removeProduto(${i})">Remover Produto</button>
+                </div>`;
+            }
+            
+            document.getElementById('adminContent').innerHTML = `
+                <div class="admin-card"><h3>⚙️ Configurações</h3><input type="text" id="admin-name" value="${siteData.name}" placeholder="Nome"><input type="text" id="admin-hero-title" value="${siteData.heroTitle}" placeholder="Título"><input type="text" id="admin-hero-sub" value="${siteData.heroSubtitle}" placeholder="Subtítulo"><input type="text" id="admin-phone" value="${siteData.contact.phone}" placeholder="Telefone"><input type="text" id="admin-whatsapp" value="${siteData.contact.whatsapp}" placeholder="WhatsApp"><input type="text" id="admin-instagram" value="${siteData.contact.instagram}" placeholder="Instagram"><input type="text" id="admin-address" value="${siteData.contact.address}" placeholder="Endereço"><button onclick="saveGeneral()">Salvar</button></div>
+                <div class="admin-card"><h3>🔧 Serviços</h3><div>${servicosList}</div><button class="success" onclick="addServico()">+ Adicionar</button><button onclick="saveServicos()">Salvar</button></div>
+                <div class="admin-card"><h3>📱 Produtos</h3><div>${produtosList}</div><button class="success" onclick="addProduto()">+ Adicionar</button><button onclick="saveProdutos()">Salvar</button></div>
+            `;
+        }
+
+        function closeAdmin() { document.getElementById('adminOverlay').classList.remove('active'); }
+        function saveGeneral() {
+            siteData.name = document.getElementById('admin-name').value;
+            siteData.heroTitle = document.getElementById('admin-hero-title').value;
+            siteData.heroSubtitle = document.getElementById('admin-hero-sub').value;
+            siteData.contact.phone = document.getElementById('admin-phone').value;
+            siteData.contact.whatsapp = document.getElementById('admin-whatsapp').value;
+            siteData.contact.instagram = document.getElementById('admin-instagram').value;
+            siteData.contact.address = document.getElementById('admin-address').value;
+            saveData(); showAdminPanel();
+        }
+        function saveServicos() { for(let i=0;i<siteData.servicos.length;i++) { siteData.servicos[i].icon = document.getElementById(`serv-icon-${i}`).value; siteData.servicos[i].title = document.getElementById(`serv-title-${i}`).value; siteData.servicos[i].desc = document.getElementById(`serv-desc-${i}`).value; } saveData(); showAdminPanel(); }
+        function saveProdutos() { for(let i=0;i<siteData.produtos.length;i++) { siteData.produtos[i].name = document.getElementById(`prod-name-${i}`).value; siteData.produtos[i].price = document.getElementById(`prod-price-${i}`).value; siteData.produtos[i].originalPrice = document.getElementById(`prod-old-${i}`).value; } saveData(); showAdminPanel(); }
+        function addServico() { siteData.servicos.push({ img: "", icon: "fas fa-plus", title: "Novo Serviço", desc: "Descrição" }); saveData(); showAdminPanel(); }
+        function addProduto() { siteData.produtos.push({ img: "https://images.unsplash.com/photo-1592890288564-76628ab30c6b?w=300", name: "Novo Produto", price: "R$ 999", originalPrice: "R$ 1.299" }); saveData(); showAdminPanel(); }
+        function removeServico(i) { siteData.servicos.splice(i,1); saveData(); showAdminPanel(); }
+        function removeProduto(i) { siteData.produtos.splice(i,1); saveData(); showAdminPanel(); }
+
+        // 🔐 ACESSO SECRETO: 5 TOQUES NO LOGO
+        let toqueCount = 0;
+        let toqueTimer;
+
+        function iniciarContagem() {
+            toqueCount++;
+            clearTimeout(toqueTimer);
+            toqueTimer = setTimeout(() => { toqueCount = 0; }, 1000);
+            if(toqueCount >= 5) {
+                toqueCount = 0;
+                showAdminLogin();
+            }
+        }
+
+        const logoElement = document.querySelector('.logo');
+        if(logoElement) {
+            logoElement.addEventListener('click', iniciarContagem);
+        }
+
+        // Eventos padrão
+        document.getElementById('hamburger').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(l => l.addEventListener('click', () => document.getElementById('navLinks').classList.remove('active')));
+        document.getElementById('contactForm').addEventListener('submit', function(e) { e.preventDefault(); let name=document.getElementById('name').value, phone=document.getElementById('phone').value, device=document.getElementById('device').value, problem=document.getElementById('problem').value; if(!name||!phone||!device||!problem) { document.getElementById('form-status').innerHTML='<span style="color:#ff6b6b;">⚠️ Preencha todos os campos!</span>'; return; } window.open(`https://wa.me/${siteData.contact.whatsapp}?text=Olá! Gostaria de um orçamento.%0A%0ANome: ${name}%0ATelefone: ${phone}%0AModelo: ${device}%0AProblema: ${problem}`, '_blank'); document.getElementById('form-status').innerHTML='<span style="color:#4d9eff;">✅ Redirecionando para o WhatsApp...</span>'; setTimeout(() => document.getElementById('form-status').innerHTML='', 4000); });
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', function(e) { let href=this.getAttribute('href'); if(href==="#") return; let target=document.querySelector(href); if(target){ e.preventDefault(); target.scrollIntoView({ behavior:'smooth' }); } }));
+        
+        loadData();
+    </script>
+</body>
+</html>
