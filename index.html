@@ -40,7 +40,7 @@
         .product-btn { background: #25D366; color: white; border: none; padding: 10px 20px; border-radius: 40px; cursor: pointer; font-weight: 600; margin-top: 0.5rem; }
         .warranty { background: rgba(77,158,255,0.15); border-radius: 60px; padding: 2.5rem; text-align: center; margin: 2rem auto; }
         
-        /* SEÇÃO DE CONTATO REFORMULADA */
+        /* SEÇÃO DE CONTATO */
         .contact-wrapper { background: rgba(255,255,255,0.08); border-radius: 48px; overflow: hidden; backdrop-filter: blur(10px); border: 1px solid rgba(77,158,255,0.2); margin-top: 1rem; }
         .contact-header { text-align: center; padding: 2rem 2rem 0 2rem; }
         .contact-header h3 { color: #4d9eff; font-size: 1.8rem; margin-bottom: 0.5rem; }
@@ -96,12 +96,12 @@
         .admin-card button.danger { background: #dc3545; }
         .admin-card button.success { background: #28a745; }
         .servico-item, .produto-item { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 15px; margin-bottom: 15px; }
-        .upload-photo-btn { background: #ff9800; color: white; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-size: 12px; margin: 5px; }
-        .photo-preview { width: 80px; height: 80px; border-radius: 10px; object-fit: cover; border: 2px solid #4d9eff; background: #333; }
+        .photo-preview { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; border: 2px solid #4d9eff; background: #333; }
         .login-area { text-align: center; max-width: 400px; margin: 100px auto; background: rgba(255,255,255,0.1); padding: 40px; border-radius: 30px; }
         .login-area input { width: 100%; padding: 15px; margin: 10px 0; border-radius: 30px; border: 1px solid #4d9eff; background: rgba(0,0,0,0.5); color: white; }
         .toast-msg { position: fixed; bottom: 100px; right: 20px; background: #28a745; padding: 12px 24px; border-radius: 30px; display: none; z-index: 2002; }
         .flex-row { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; margin-bottom: 15px; }
+        .url-input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #4d9eff; background: rgba(0,0,0,0.5); color: white; margin-top: 5px; }
         #form-status { margin-top: 1rem; text-align: center; font-size: 0.9rem; }
     </style>
 </head>
@@ -179,7 +179,7 @@
                     </div>
                     <div class="info-card">
                         <i class="fas fa-clock"></i>
-                        <div class="info-text"><strong>HORÁRIO</strong><span>Seg-Sex: 7:30 às 19:30<br>Sáb/Dom: 9:30 às 15:30 Feriados: horáios indefinidos </span></div>
+                        <div class="info-text"><strong>HORÁRIO</strong><span>Seg-Sex: 7:30 às 19:30<br>Sáb/Dom: 9:30 às 14:00</span></div>
                     </div>
                     <div class="social-icons">
                         <div class="social-icon" onclick="window.open('https://wa.me/5521965444632','_blank')"><i class="fab fa-whatsapp"></i></div>
@@ -264,46 +264,6 @@
 
         function comprarProduto(nome, preco) { window.open(`https://wa.me/${siteData.contact.whatsapp}?text=Olá! Tenho interesse no aparelho ${nome} no valor de ${preco}.`, '_blank'); }
 
-        function uploadServicoPhoto(index) {
-            let input = document.createElement('input');
-            input.type = 'file';
-            input.accept = 'image/*';
-            input.onchange = function(e) {
-                let file = e.target.files[0];
-                if(file) {
-                    let reader = new FileReader();
-                    reader.onload = function(ev) {
-                        siteData.servicos[index].img = ev.target.result;
-                        saveData();
-                        showAdminPanel();
-                    };
-                    reader.readAsDataURL(file);
-                }
-            };
-            input.click();
-        }
-
-        function uploadProductPhoto(index) {
-            let input = document.createElement('input');
-            input.type = 'file';
-            input.accept = 'image/*';
-            input.onchange = function(e) {
-                let file = e.target.files[0];
-                if(file) {
-                    let reader = new FileReader();
-                    reader.onload = function(ev) {
-                        siteData.produtos[index].img = ev.target.result;
-                        saveData();
-                        showAdminPanel();
-                    };
-                    reader.readAsDataURL(file);
-                }
-            };
-            input.click();
-        }
-
-        function removeServicoPhoto(index) { siteData.servicos[index].img = ""; saveData(); showAdminPanel(); }
-
         function showAdminLogin() {
             document.getElementById('adminContent').innerHTML = `<div class="login-area"><h3>Login Admin</h3><input type="password" id="adminPass" placeholder="Digite a senha"><button onclick="checkAdminLogin()">Entrar</button></div>`;
             document.getElementById('adminOverlay').classList.add('active');
@@ -324,14 +284,13 @@
                 let s = siteData.servicos[i]; 
                 servicosList += `<div class="servico-item">
                     <div class="flex-row">
-                        ${s.img && s.img !== "" ? `<img src="${s.img}" class="photo-preview" onerror="this.src='https://via.placeholder.com/80'">` : `<div class="photo-preview" style="display:flex;align-items:center;justify-content:center;"><i class="fas fa-image"></i></div>`}
-                        <div>
-                            <button class="upload-photo-btn" onclick="uploadServicoPhoto(${i})"><i class="fas fa-camera"></i> Escolher foto</button>
-                            <button class="upload-photo-btn" style="background:#666;" onclick="removeServicoPhoto(${i})"><i class="fas fa-trash"></i> Remover</button>
-                        </div>
+                        ${s.img && s.img !== "" ? `<img src="${s.img}" class="photo-preview" onerror="this.src='https://via.placeholder.com/60'">` : `<div class="photo-preview" style="display:flex;align-items:center;justify-content:center;"><i class="fas fa-image"></i></div>`}
                     </div>
-                    <input type="text" id="serv-icon-${i}" value="${s.icon}" placeholder="Ícone">
-                    <input type="text" id="serv-title-${i}" value="${s.title}" placeholder="Título">
+                    <div class="flex-row">
+                        <input type="text" id="serv-url-${i}" class="url-input" value="${s.img}" placeholder="📷 URL da imagem (ex: https://i.ibb.co/xxxx/foto.jpg)">
+                    </div>
+                    <input type="text" id="serv-icon-${i}" value="${s.icon}" placeholder="Ícone (ex: fas fa-microchip)">
+                    <input type="text" id="serv-title-${i}" value="${s.title}" placeholder="Título do serviço">
                     <input type="text" id="serv-desc-${i}" value="${s.desc}" placeholder="Descrição">
                     <button class="danger" onclick="removeServico(${i})">Remover Serviço</button>
                 </div>`; 
@@ -342,20 +301,22 @@
                 let p = siteData.produtos[i]; 
                 produtosList += `<div class="produto-item">
                     <div class="flex-row">
-                        <img src="${p.img}" class="photo-preview" onerror="this.src='https://via.placeholder.com/80'">
-                        <button class="upload-photo-btn" onclick="uploadProductPhoto(${i})"><i class="fas fa-camera"></i> Escolher foto</button>
+                        <img src="${p.img}" class="photo-preview" onerror="this.src='https://via.placeholder.com/60'">
                     </div>
-                    <input type="text" id="prod-name-${i}" value="${p.name}" placeholder="Nome">
+                    <div class="flex-row">
+                        <input type="text" id="prod-url-${i}" class="url-input" value="${p.img}" placeholder="📷 URL da imagem (ex: https://i.ibb.co/xxxx/foto.jpg)">
+                    </div>
+                    <input type="text" id="prod-name-${i}" value="${p.name}" placeholder="Nome do produto">
                     <input type="text" id="prod-price-${i}" value="${p.price}" placeholder="Preço">
-                    <input type="text" id="prod-old-${i}" value="${p.originalPrice}" placeholder="Original">
+                    <input type="text" id="prod-old-${i}" value="${p.originalPrice}" placeholder="Preço original">
                     <button class="danger" onclick="removeProduto(${i})">Remover Produto</button>
                 </div>`;
             }
             
             document.getElementById('adminContent').innerHTML = `
-                <div class="admin-card"><h3>⚙️ Configurações</h3><input type="text" id="admin-name" value="${siteData.name}" placeholder="Nome"><input type="text" id="admin-hero-title" value="${siteData.heroTitle}" placeholder="Título"><input type="text" id="admin-hero-sub" value="${siteData.heroSubtitle}" placeholder="Subtítulo"><input type="text" id="admin-phone" value="${siteData.contact.phone}" placeholder="Telefone"><input type="text" id="admin-whatsapp" value="${siteData.contact.whatsapp}" placeholder="WhatsApp"><input type="text" id="admin-instagram" value="${siteData.contact.instagram}" placeholder="Instagram"><input type="text" id="admin-address" value="${siteData.contact.address}" placeholder="Endereço"><button onclick="saveGeneral()">Salvar</button></div>
-                <div class="admin-card"><h3>🔧 Serviços</h3><div>${servicosList}</div><button class="success" onclick="addServico()">+ Adicionar</button><button onclick="saveServicos()">Salvar</button></div>
-                <div class="admin-card"><h3>📱 Produtos</h3><div>${produtosList}</div><button class="success" onclick="addProduto()">+ Adicionar</button><button onclick="saveProdutos()">Salvar</button></div>
+                <div class="admin-card"><h3>⚙️ Configurações</h3><input type="text" id="admin-name" value="${siteData.name}" placeholder="Nome da loja"><input type="text" id="admin-hero-title" value="${siteData.heroTitle}" placeholder="Título do banner"><input type="text" id="admin-hero-sub" value="${siteData.heroSubtitle}" placeholder="Subtítulo"><input type="text" id="admin-phone" value="${siteData.contact.phone}" placeholder="Telefone"><input type="text" id="admin-whatsapp" value="${siteData.contact.whatsapp}" placeholder="WhatsApp (só números)"><input type="text" id="admin-instagram" value="${siteData.contact.instagram}" placeholder="Instagram"><input type="text" id="admin-address" value="${siteData.contact.address}" placeholder="Endereço"><button onclick="saveGeneral()">Salvar Gerais</button></div>
+                <div class="admin-card"><h3>🔧 Serviços</h3><div>${servicosList}</div><button class="success" onclick="addServico()">+ Adicionar Serviço</button><button onclick="saveServicos()" style="margin-left:10px">Salvar Serviços</button></div>
+                <div class="admin-card"><h3>📱 Produtos</h3><div>${produtosList}</div><button class="success" onclick="addProduto()">+ Adicionar Produto</button><button onclick="saveProdutos()" style="margin-left:10px">Salvar Produtos</button></div>
             `;
         }
 
@@ -370,10 +331,37 @@
             siteData.contact.address = document.getElementById('admin-address').value;
             saveData(); showAdminPanel();
         }
-        function saveServicos() { for(let i=0;i<siteData.servicos.length;i++) { siteData.servicos[i].icon = document.getElementById(`serv-icon-${i}`).value; siteData.servicos[i].title = document.getElementById(`serv-title-${i}`).value; siteData.servicos[i].desc = document.getElementById(`serv-desc-${i}`).value; } saveData(); showAdminPanel(); }
-        function saveProdutos() { for(let i=0;i<siteData.produtos.length;i++) { siteData.produtos[i].name = document.getElementById(`prod-name-${i}`).value; siteData.produtos[i].price = document.getElementById(`prod-price-${i}`).value; siteData.produtos[i].originalPrice = document.getElementById(`prod-old-${i}`).value; } saveData(); showAdminPanel(); }
-        function addServico() { siteData.servicos.push({ img: "", icon: "fas fa-plus", title: "Novo Serviço", desc: "Descrição" }); saveData(); showAdminPanel(); }
-        function addProduto() { siteData.produtos.push({ img: "https://images.unsplash.com/photo-1592890288564-76628ab30c6b?w=300", name: "Novo Produto", price: "R$ 999", originalPrice: "R$ 1.299" }); saveData(); showAdminPanel(); }
+        
+        function saveServicos() { 
+            for(let i=0;i<siteData.servicos.length;i++) { 
+                let urlInput = document.getElementById(`serv-url-${i}`);
+                let iconInput = document.getElementById(`serv-icon-${i}`);
+                let titleInput = document.getElementById(`serv-title-${i}`);
+                let descInput = document.getElementById(`serv-desc-${i}`);
+                if(urlInput) siteData.servicos[i].img = urlInput.value;
+                if(iconInput) siteData.servicos[i].icon = iconInput.value;
+                if(titleInput) siteData.servicos[i].title = titleInput.value;
+                if(descInput) siteData.servicos[i].desc = descInput.value;
+            } 
+            saveData(); showAdminPanel(); 
+        }
+        
+        function saveProdutos() { 
+            for(let i=0;i<siteData.produtos.length;i++) { 
+                let urlInput = document.getElementById(`prod-url-${i}`);
+                let nameInput = document.getElementById(`prod-name-${i}`);
+                let priceInput = document.getElementById(`prod-price-${i}`);
+                let oldInput = document.getElementById(`prod-old-${i}`);
+                if(urlInput) siteData.produtos[i].img = urlInput.value;
+                if(nameInput) siteData.produtos[i].name = nameInput.value;
+                if(priceInput) siteData.produtos[i].price = priceInput.value;
+                if(oldInput) siteData.produtos[i].originalPrice = oldInput.value;
+            } 
+            saveData(); showAdminPanel(); 
+        }
+        
+        function addServico() { siteData.servicos.push({ img: "", icon: "fas fa-plus", title: "Novo Serviço", desc: "Descrição do serviço" }); saveData(); showAdminPanel(); }
+        function addProduto() { siteData.produtos.push({ img: "", name: "Novo Produto", price: "R$ 999", originalPrice: "R$ 1.299" }); saveData(); showAdminPanel(); }
         function removeServico(i) { siteData.servicos.splice(i,1); saveData(); showAdminPanel(); }
         function removeProduto(i) { siteData.produtos.splice(i,1); saveData(); showAdminPanel(); }
 
